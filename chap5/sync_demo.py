@@ -4,7 +4,7 @@ from typing import Optional
 import psycopg
 from datetime import date
 
-DSN = 'postgresql://postgres:postgres@localhost:5432/play'
+DSN = 'postgresql://postgres:postgres@localhost:5433/play'
 
 with psycopg.connect(DSN) as conn:
     with conn.cursor() as cur:
