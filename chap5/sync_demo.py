@@ -31,5 +31,18 @@ con.execute(
 
 con.commit()
 
+cur = con.cursor()
 
-con.commit()
+type(cur)
+
+res = cur.execute("SELECT * FROM users")
+
+type(res)
+
+rows = cur.fetchall()
+
+type(rows)
+
+print(rows)
+
+con.close()
