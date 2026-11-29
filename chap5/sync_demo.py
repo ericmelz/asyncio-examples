@@ -1,3 +1,6 @@
+from dataclasses import dataclass
+from typing import Optional
+
 import psycopg
 from datetime import date
 
@@ -46,3 +49,25 @@ type(rows)
 print(rows)
 
 con.close()
+
+
+@dataclass
+class Connection:
+    dsn: str
+    conn: Optional[psycopg.Connection] = None
+
+    def __enter__(self):
+        self.conn = psycopg.connect(self.dsn)
+        return self.conn
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        if self.conn:
+            self.conn.close()
+        return False
+
+
+with Connection(DSN) as conn:
+    if conn:
+        cur = conn.cursor()
+        cur.execute("select * from users")
+        print(cur.fetchall())
