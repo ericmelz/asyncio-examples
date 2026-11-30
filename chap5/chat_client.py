@@ -8,8 +8,15 @@ async def send_file(file:IO[str]) -> None:
     reader, writer = await asyncio.open_connection("127.0.0.1", 8888)
 
     for message in file:
-        writer.write(message.encode())
-        await writer.drain()
+        # simulate network slowness
+        print("Sending bytes: ", end="")
+        for ch in message.encode():
+            await asyncio.sleep(0.1)
+            writer.write(bytes([ch]))
+            print(f"{ch:02X}", end="")
+            sys.stdout.flush()
+            if ch == 10:
+                print()
         data = await reader.read(100)
         text = data.decode()
         print(f"Received {text!r}")
