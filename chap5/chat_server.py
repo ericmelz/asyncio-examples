@@ -1,18 +1,23 @@
 import asyncio
+from chat_streams import split_lines, write
 
-
-from chat_streams import split_lines
 
 async def handle_connection(reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
+    todo = set()
+
+    def write_soon(msg: bytes) -> None:
+        todo.add(asyncio.create_task(write(writer, msg)))
+
     addr = writer.get_extra_info('peername')
+    write_soon(b"Welcome!  Please introduct yourself.\n")
     async for message in split_lines(reader):
         text = message.decode()
         print(f"Received {text!r} from {addr!r}")
-        print(f"Sending {text!r}")
-        writer.write(message)
-        await writer.drain()
-        if text == 'quit\n':
+        write_soon(message)
+        if text == 'quit':
             break
+
+    await asyncio.wait(todo)
     print("Closing the connection")
     writer.close()
 
