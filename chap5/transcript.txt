@@ -1,0 +1,6 @@
+<Alice> Is this real life?
+<Bob> No, we're just example names in a fake chat dialogue.
+<Karl> How predictable.
+<Alice> Even IRC looks advanced compared to *this*
+<Bob> (looks around)
+<Bob> How do I log out?
