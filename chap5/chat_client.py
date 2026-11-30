@@ -3,8 +3,6 @@ import contextlib
 import sys
 from typing import *
 
-import aiofiles
-
 from chat_streams import split_lines, handle_writes
 
 
@@ -17,9 +15,11 @@ async def handle_reads(reader: asyncio.StreamReader) -> None:
 
 
 async def stream_file_to_queue(file: IO[str], queue: asyncio.Queue[bytes]) -> None:
-    loop = asyncio.get_event_loop()
-    async for message in aiofiles.threadpool.wrap(file, loop=loop):
-        await queue.put(message.encode())
+    loop = asyncio.get_running_loop()
+    reader = asyncio.StreamReader()
+    await loop.connect_read_pipe(lambda: asyncio.StreamReaderProtocol(reader), file)
+    while line := await reader.readline():
+        await queue.put(line)
 
 
 async def send_file(file: IO[str]) -> None:
