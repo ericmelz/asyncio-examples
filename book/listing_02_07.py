@@ -15,6 +15,7 @@ async def main() -> None:
     message = await hello_message()
     one_plus_one = await add_one(1)
     print(one_plus_one)
+    print(message)
     
     
 asyncio.run(main())
