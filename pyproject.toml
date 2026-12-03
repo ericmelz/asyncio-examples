@@ -8,4 +8,5 @@ dependencies = [
     "asyncpg>=0.32.0",
     "edgedb>=2.2.0",
     "psycopg[binary,pool]>=3.3.9",
+    "requests>=2.34.2",
 ]
