@@ -1,1 +1,1 @@
-from util.delay_functions import delay
+from util.delay_functions import async_timed, delay
