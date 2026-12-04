@@ -20,7 +20,7 @@ try:
         print(f"I received {data}")
         buffer += data
     print(f"all data is {buffer}")
-        
+    connection.sendall(b'Reply: ' + buffer)
 finally:
     connection.close()
 
