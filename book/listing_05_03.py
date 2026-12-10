@@ -11,6 +11,7 @@ async def main():
                   CREATE_PRODUCT_COLOR_TABLE,
                   CREATE_PRODUCT_SIZE_TABLE,
                   CREATE_BRAND_TABLE,
+                  CREATE_SKU_TABLE,
                   SIZE_INSERT,
                   COLOR_INSERT]
 
